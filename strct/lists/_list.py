@@ -40,7 +40,7 @@ def order_preserving_single_index_shift(arr, index, new_index):
     index : int
         The index of the element to shift.
     new_index : int
-        The index to which to shift the element.
+        Negative destinations count from the end of the original list.
 
     Returns
     -------
@@ -56,24 +56,11 @@ def order_preserving_single_index_shift(arr, index, new_index):
     ['a', 'b', 'd', 'c']
 
     """
-    if new_index == 0:
-        return [arr[index]] + arr[0:index] + arr[index + 1 :]
-    if new_index == len(arr) - 1:
-        return arr[0:index] + arr[index + 1 :] + [arr[index]]
-    if index < new_index:
-        return (
-            arr[0:index]
-            + arr[index + 1 : new_index + 1]
-            + [arr[index]]
-            + arr[new_index + 1 :]
-        )
-    if new_index <= index:
-        return (
-            arr[0:new_index]
-            + [arr[index]]
-            + arr[new_index:index]
-            + arr[index + 1 :]
-        )
+    if new_index < 0:
+        new_index = max(0, len(arr) + new_index)
+    shifted = arr.copy()
+    shifted.insert(min(new_index, len(arr)), shifted.pop(index))
+    return shifted
 
 
 def order_preserving_single_element_shift(arr, value, new_index):
@@ -86,7 +73,7 @@ def order_preserving_single_element_shift(arr, value, new_index):
     value : object
         The value of the element to shift.
     new_index : int
-        The index to which to shift the element.
+        Negative destinations count from the end of the original list.
 
     Returns
     -------
