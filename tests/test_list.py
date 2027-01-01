@@ -42,6 +42,29 @@ def test_order_preserving_single_index_shift():
     ]
 
 
+def test_order_preserving_shift_negative_indices():
+    arr = ["a", "b", "c", "d"]
+    assert order_preserving_single_index_shift(arr, -1, 0) == [
+        "d",
+        "a",
+        "b",
+        "c",
+    ]
+    assert order_preserving_single_element_shift(arr, "b", -1) == [
+        "a",
+        "c",
+        "d",
+        "b",
+    ]
+    assert order_preserving_single_index_shift(arr, 0, 2**100) == [
+        "b",
+        "c",
+        "d",
+        "a",
+    ]
+    assert arr == ["a", "b", "c", "d"]
+
+
 def test_order_preserving_single_element_shift():
     arr = ["a", "b", "c", "d"]
     assert order_preserving_single_element_shift(arr, "c", 0) == [
